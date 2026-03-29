@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    
+    <!-- Meta Tags for Preview (OG Data) -->
+    <title>HBD Aura! 🎉</title>
+    <meta name="description" content="A little surprise for you... 😌">
+    <meta property="og:title" content="Happy Birthday Aura! 🎉">
+    <meta property="og:description" content="Click to see what's inside. Hope you like it 😌">
+    <meta property="og:type" content="website">
+    
+    <!-- Favicon (Emoji Cake) -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎂</text></svg>">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Fredoka:wght@400;500;600&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div id="cursor-glow" class="cursor-glow"></div>
+    <!-- Initial Overlay -->
+    <div id="initial-overlay" class="overlay">
+        <div class="popup scale-in">
+            <p>don't be too surprised 😄</p>
+            <button id="start-btn" class="primary-btn">Let's go!</button>
+        </div>
+    </div>
+
+    <!-- Background Canvas for Particles -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- Floating Music Toggle -->
+    <div id="music-toggle" class="music-btn hidden">
+        <div class="music-icon">
+            <i class="fas fa-music"></i>
+        </div>
+    </div>
+
+    <!-- Paper Plane -->
+    <div class="paper-plane" id="plane">
+        <i class="fas fa-paper-plane"></i>
+    </div>
+
+    <!-- Main App -->
+    <div id="main-app" class="hidden">
+        <div id="progress-bar"></div>
+        
+        <!-- Hero Section -->
+        <header class="hero">
+            <div class="hero-content fade-up">
+                <h1>Something to look forward to.. ✨</h1>
+                <p>honestly, i put so much effort here, then someone just... didn't send a certain photo 😌 (i'm not mad, just... okay maybe a bit grumpy) 🥀</p>
+                <button id="open-btn" class="primary-btn scroll-to" data-target="message-sec">Open it (take it slow)</button>
+            </div>
+            
+            <div class="floating-elements">
+                <div class="cloud c1"></div>
+                <div class="cloud c2"></div>
+            </div>
+        </header>
+
+        <!-- Message Section -->
+        <section id="message-sec" class="section">
+            <div class="container fade-up">
+                <div class="message-card">
+                    <p>"Happy (very early) Birthday, Aura! Even though we only know each other online, I just wanted to send you a small birthday surprise a bit early. Hope you have a really nice upcoming birthday and lots of good things come your way."</p>
+                    <span class="timestamp">made at 2:17 AM because why not</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chat Section -->
+        <section class="section">
+            <div class="container">
+                <div class="chat-container fade-up">
+                    <div class="chat-bubble sender">early birthday wishes 🎉</div>
+                    <div class="chat-bubble receiver">thanks!</div>
+                    <div class="chat-bubble sender">but here's a slightly better version 😄 it's still a few days away, but check this out..</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Countdown Section -->
+        <section class="section">
+            <div class="container text-center fade-up">
+                <h2 class="section-label">Counting down to something special... 👀</h2>
+                <div id="countdown" class="countdown-timer">
+                    <div class="time-box">
+                        <span id="days">00</span>
+                        <p>Days</p>
+                    </div>
+                    <div class="time-box">
+                        <span id="hours">00</span>
+                        <p>Hrs</p>
+                    </div>
+                    <div class="time-box">
+                        <span id="minutes">00</span>
+                        <p>Min</p>
+                    </div>
+                    <div class="time-box">
+                        <span id="seconds">00</span>
+                        <p>Sec</p>
+                    </div>
+                </div>
+                
+                <!-- Easter Egg (Hidden by default) -->
+                <div id="easter-egg" class="easter-egg-container hidden">
+                    <div class="egg-card">
+                        <div class="egg-icon">🌸</div>
+                        <h3>Oh, you found it!</h3>
+                        <p>Since you didn't send a photo, I hid this little secret here just for you. Hope you're having the best day ever! ✨</p>
+                        <span class="egg-note">p.s. i'm still waiting for that photo though 😌</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">Still nothing here? Wow. 😒</h2>
+                <div class="polaroid-grid">
+                    <div class="polaroid fade-up">
+                        <div class="photo-frame empty-frame">
+                            <div class="missing-text">Still Locked 🔒</div>
+                        </div>
+                        <p class="caption">i even cleared my schedule for this... 😔</p>
+                    </div>
+                    <div class="polaroid fade-up">
+                        <div class="photo-frame empty-frame">
+                            <div class="missing-text">Empty Frame</div>
+                        </div>
+                        <p class="caption">the frames are literally empty, thanks to someone.. 😒</p>
+                    </div>
+                    <div class="polaroid fade-up">
+                        <div class="photo-frame empty-frame">
+                            <div class="missing-text">? ? ?</div>
+                        </div>
+                        <p class="caption">starting to think i shouldn't have been this extra 🥀</p>
+                    </div>
+                    <div class="polaroid fade-up">
+                        <div class="photo-frame empty-frame">
+                            <div class="missing-text">Maybe Later? ☹️</div>
+                        </div>
+                        <p class="caption">staring at these blank spaces isn't very fun, Aura.. ☹️</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Compliments Card -->
+        <section class="section">
+            <div class="container">
+                <div class="compliment-card fade-up">
+                    <h2 class="section-label">not trying to flirt but... 👀</h2>
+                    <ul class="compliment-list">
+                        <li><span>✨</span> you're actually pretty photogenic (if sent 😌)</li>
+                        <li><span>💖</span> you got that chill vibe, honestly</li>
+                        <li><span>🍭</span> this is a fact btw, no debate</li>
+                        <li><span>😏</span> just saying, don't think too much about it</li>
+                        <li><span>🥀</span> still waiting for your photo actually, but it's fine 😌 (okay i'm lying, it's not fine 😒)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Surprise Box -->
+        <section class="section">
+            <div class="container text-center fade-up">
+                <div class="interactive-box">
+                    <div id="typing-indicator" class="typing-dots hidden">
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                    </div>
+                    <button id="no-click-btn" class="secondary-btn pulse">don't click this 😶</button>
+                    <div id="surprise-toast" class="toast hidden"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Simple Wish -->
+        <section class="section">
+            <div class="container text-center fade-up">
+                <div class="wish-box">
+                    <p>anyway, hope you have a great day when it arrives, eat something delicious, get lots of gifts, and just enjoy your day 🙂</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Fake Ending Reveal -->
+        <section class="section">
+            <div class="container text-center fade-up">
+                <button id="check-end-btn" class="primary-btn outline">is it over yet? 🤔</button>
+                <div id="twist-message" class="twist-text hidden">
+                    well... just wanted to say it one more time.. happy (early) birthday, Aura 😄
+                </div>
+                
+                <!-- Final Polaroid Message (Hidden until end) -->
+                <div id="final-card" class="final-polaroid hidden">
+                    <div class="card-inner">
+                        <div class="card-content">
+                            <span class="sparkle">✨</span>
+                            <p>stay happy, okay?<br>you deserve the best honestly.</p>
+                            <span class="sparkle">✨</span>
+                        </div>
+                        <p class="card-date">April 7, 2026</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer section fade-up">
+            <div class="container text-center">
+                <h2>that's all for now 😌</h2>
+                <p class="closing-sub">hope you like the surprise, even though it's missing the best part (you) 😌</p>
+                <div class="final-note">made at 2:17 AM because why not</div>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Audio -->
+    <audio id="bg-music" loop autoplay playsinline>
+        <source src="assets/1.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
